@@ -253,6 +253,13 @@ mat-card-content {
   color: #8b1d1d;
 }
 
+.ledger-row-buy { --c: 76, 140, 90; }
+.ledger-row-sell { --c: 190, 80, 80; }
+.ledger-row-dividend { --c: 70, 120, 180; }
+.ledger-row-fee { --c: 200, 165, 60; }
+tr[class^=ledger] td { background: rgba(var(--c), .13); }
+tr[class^=ledger] td:first-child { box-shadow: inset 3px 0 rgba(var(--c), .7); }
+
 .tx-table th.numeric-col,
 .tx-table td.numeric-col,
 .div-table th.numeric-col,

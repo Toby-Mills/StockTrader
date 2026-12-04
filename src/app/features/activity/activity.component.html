@@ -1005,7 +1005,7 @@
             </thead>
             <tbody>
               @for (row of cashLedgerRows(); track row.id) {
-                <tr>
+                <tr [class]="ledgerRowClass(row)">
                   <td>{{ formatDate(row.date) }}</td>
                   <td>{{ row.sourceLabel }}</td>
                   <td>

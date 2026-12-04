@@ -449,7 +449,7 @@ export class ActivityComponent {
         toSymbol: tx.type === 'swap' && symbol === 'ALL' ? (tx.toSymbol ?? undefined) : undefined,
         amount,
         currency: tx.currency,
-        notes: fees > 0 ? `Fees: ${this.formatNumber(fees)}` : undefined,
+        notes: this.transactionLedgerNotes(tx, fees),
         transaction: tx,
       });
     }
@@ -1455,6 +1455,37 @@ export class ActivityComponent {
       .filter(([, quantity]) => quantity > 0)
       .map(([symbol]) => symbol)
       .sort((a, b) => a.localeCompare(b));
+  }
+
+  ledgerRowClass(row: CashLedgerRow): string {
+    if (row.source === 'dividend') {
+      return 'ledger-row-dividend';
+    }
+    if (row.source === 'cash-event') {
+      return row.cashEvent?.type === 'fee' ? 'ledger-row-fee' : '';
+    }
+    if (row.transaction?.type === 'buy') {
+      return 'ledger-row-buy';
+    }
+    if (row.transaction?.type === 'sell') {
+      return 'ledger-row-sell';
+    }
+    return '';
+  }
+
+  private transactionLedgerNotes(tx: Transaction, fees: number): string | undefined {
+    const parts: string[] = [];
+    if ((tx.type === 'buy' || tx.type === 'sell') && Number.isFinite(tx.price)) {
+      const price = new Intl.NumberFormat('en-GB', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 4,
+      }).format(tx.price);
+      parts.push(`Price: ${price}`);
+    }
+    if (fees > 0) {
+      parts.push(`Fees: ${this.formatNumber(fees)}`);
+    }
+    return parts.length ? parts.join(', ') : undefined;
   }
 
   formatNumber(amount: number): string {
